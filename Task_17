@@ -1,0 +1,21 @@
+function cache(func) {
+  const root = { children: new Map(), hasValue: false, value: undefined };
+
+  return function (...args) {
+    let node = root;
+
+    for (const arg of args) {
+      if (!node.children.has(arg)) {
+        node.children.set(arg, { children: new Map(), hasValue: false, value: undefined });
+      }
+      node = node.children.get(arg);
+    }
+
+    if (!node.hasValue) {
+      node.value = func.apply(this, args);
+      node.hasValue = true;
+    }
+
+    return node.value;
+  };
+}
