@@ -1,0 +1,15 @@
+function hasTwoCubeSums(n) {
+	const limit = Math.cbrt(n);
+  let ways = 0;
+  for(let a = 1; a < limit; a++) {
+    const aCubed = a ** 3;
+    const b = Math.round(Math.cbrt(n - aCubed));
+    if(b > a && b ** 3 === n - aCubed) {
+      ways++;
+      if(ways >= 2) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
