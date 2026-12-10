@@ -1,0 +1,39 @@
+function howManyTimes(time1, time2) {
+  const parse = (s) => {
+    const [d, t] = s.split(' ');
+    const [Y, M, D] = d.split('-').map(Number);
+    const [h, m, sSec] = t.split(':').map(Number);
+    return new Date(Y, M - 1, D, h, m, sSec);
+  };
+
+  const d1 = parse(time1);
+  const d2 = parse(time2);
+  if (d2 <= d1) return 0;
+
+  const t1 = d1.getTime();
+  const t2 = d2.getTime();
+
+  const cur = new Date(d1.getFullYear(), d1.getMonth(), d1.getDate(), d1.getHours(), d1.getMinutes() < 30 ? 0 : 30, 0, 0);
+  if (cur.getTime() < t1) {
+    cur.setMinutes(cur.getMinutes() + 30);
+  }
+
+  let total = 0;
+
+  while (cur.getTime() < t2) {
+    const base = cur.getTime();
+    const mins = cur.getMinutes();
+    const strikes = mins === 0 ? (cur.getHours() % 12 || 12) : 1;
+
+    const first = Math.max(0, Math.ceil((t1 - base) / 1000));
+    const last = Math.min(strikes - 1, Math.floor((t2 - 1 - base) / 1000));
+
+    if (last >= first) {
+      total += last - first + 1;
+    }
+
+    cur.setMinutes(cur.getMinutes() + 30);
+  }
+
+  return total;
+}
