@@ -1,0 +1,9 @@
+function ipv4Parser(ip, mask){
+const ipOctets = ip.split('.').map(Number);
+  const maskOctets = mask.split('.').map(Number);
+
+  const network = ipOctets.map((octet, i) => octet & maskOctets[i]);
+  const host = ipOctets.map((octet, i) => octet & (255 ^ maskOctets[i]));
+
+  return [network.join('.'), host.join('.')];
+}
